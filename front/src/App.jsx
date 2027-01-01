@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Candidat from "./Candidat.jsx";
+import Resultats from "./Resultats.jsx";
 import { ecouterBorne, envoyerVote, ouvrirBorne } from "./borne.js";
 
 const CANDIDATS = [
@@ -11,8 +12,10 @@ const CANDIDATS = [
 function App() {
   const [candidatChoisi, setCandidatChoisi] = useState(null);
   const [connectee, setConnectee] = useState(false);
+  const [votes, setVotes] = useState({ 1: 0, 2: 0, 3: 0 });
 
   function afficherVote(id) {
+    setVotes((anciens) => ({ ...anciens, [id]: anciens[id] + 1 }));
     setCandidatChoisi(CANDIDATS.find((candidat) => candidat.id === id));
     setTimeout(() => setCandidatChoisi(null), 5000);
   }
@@ -32,8 +35,8 @@ function App() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-linear-to-br from-white to-indigo-100 p-6">
-      <section className="w-full max-w-5xl rounded-3xl border border-gray-100 bg-white p-6 sm:p-12 text-center shadow-xl shadow-indigo-200">
+    <main className="relative min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-white to-indigo-100 p-6">
+      <section className="w-full max-w-4xl rounded-3xl border border-gray-100 bg-white p-6 sm:p-12 text-center shadow-xl shadow-indigo-200">
         <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl text-gray-900">
           Pour quel candidat souhaitez-vous voter ?
         </h1>
@@ -73,6 +76,8 @@ function App() {
           {connectee ? "Borne connectée" : "Connecter la borne"}
         </button>
       </section>
+
+      <Resultats candidats={CANDIDATS} votes={votes} />
     </main>
   );
 }
