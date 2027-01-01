@@ -1,9 +1,13 @@
 function Candidat({ name, img }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 rounded-lg border border-gray-200 bg-white p-6 shadow-md shadow-indigo-100 hover:shadow-lg hover:shadow-indigo-200 hover:cursor-pointer transition-shadow duration-300">
-      <h1 className="text-2xl font-bold text-gray-900">{name}</h1>
-      <img className="rounded-full" src={img} alt={name} />
-      <button className="rounded-md bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 hover:cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+    <div className="group flex flex-col items-center rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-100">
+      <img
+        className="size-36 rounded-full object-cover ring-4 ring-indigo-50 transition duration-300 group-hover:ring-indigo-200"
+        src={img}
+        alt={name}
+      />
+      <h2 className="mt-6 text-2xl font-semibold text-gray-900">{name}</h2>
+      <button className="mt-6 w-full cursor-pointer rounded-xl bg-indigo-600 px-4 py-3 text-lg font-semibold text-white transition hover:bg-indigo-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
         Je vote !
       </button>
     </div>
